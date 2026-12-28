@@ -1,3 +1,4 @@
+import Institutions from './pages/Institutions';
 import { useEffect, useState } from 'react';
 import {
   LayoutDashboard,
@@ -436,6 +437,8 @@ export default function App() {
 
           {active === 'Dashboard' ? (
             <Dashboard user={user} summary={summary} refresh={refresh} />
+          ) : active === 'Instituições' ? (
+            <Institutions token={token} />
           ) : (
             <div className="bg-[#111a2b] border border-slate-800 rounded-xl p-8">
               <h2 className="text-xl font-bold">{active}</h2>

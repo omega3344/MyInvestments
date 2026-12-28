@@ -38,3 +38,39 @@ export async function getCurrentUser(token) {
 export async function getDashboardSummary(token) {
   return apiRequest('/api/dashboard/summary', {}, token);
 }
+
+export async function getInstitutions(token) {
+  return apiRequest('/api/institutions', {}, token);
+}
+
+export async function createInstitution(token, institution) {
+  return apiRequest(
+    '/api/institutions',
+    {
+      method: 'POST',
+      body: JSON.stringify(institution),
+    },
+    token,
+  );
+}
+
+export async function updateInstitution(token, id, institution) {
+  return apiRequest(
+    `/api/institutions/${id}`,
+    {
+      method: 'PUT',
+      body: JSON.stringify(institution),
+    },
+    token,
+  );
+}
+
+export async function deleteInstitution(token, id) {
+  return apiRequest(
+    `/api/institutions/${id}`,
+    {
+      method: 'DELETE',
+    },
+    token,
+  );
+}

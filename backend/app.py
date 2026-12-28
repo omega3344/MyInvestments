@@ -8,6 +8,7 @@ from database import test_connection
 from auth import auth_bp
 
 from dashboard import dashboard_bp
+from institutions import institutions_bp
 
 
 app = Flask(__name__)
@@ -15,6 +16,11 @@ app = Flask(__name__)
 app.register_blueprint(
     dashboard_bp,
     url_prefix="/api/dashboard"
+)
+
+app.register_blueprint(
+    institutions_bp,
+    url_prefix="/api/institutions"
 )
 
 app.config["JWT_SECRET_KEY"] = Config.JWT_SECRET
