@@ -1,4 +1,7 @@
+import Transactions from './pages/Transactions';
 import Institutions from './pages/Institutions';
+import Assets from './pages/Assets';
+import Portfolio from './pages/Portfolio';
 import { useEffect, useState } from 'react';
 import {
   LayoutDashboard,
@@ -437,8 +440,14 @@ export default function App() {
 
           {active === 'Dashboard' ? (
             <Dashboard user={user} summary={summary} refresh={refresh} />
+          ) : active === 'Carteira' ? (
+            <Portfolio token={token} />
           ) : active === 'Instituições' ? (
             <Institutions token={token} />
+          ) : active === 'Ativos' ? (
+            <Assets token={token} />
+          ) : active === 'Operações' ? (
+            <Transactions token={token} />
           ) : (
             <div className="bg-[#111a2b] border border-slate-800 rounded-xl p-8">
               <h2 className="text-xl font-bold">{active}</h2>

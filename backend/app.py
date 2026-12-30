@@ -9,9 +9,16 @@ from auth import auth_bp
 
 from dashboard import dashboard_bp
 from institutions import institutions_bp
+from assets import assets_bp
 
+from transactions import transactions_bp
 
 app = Flask(__name__)
+
+app.register_blueprint(
+    assets_bp,
+    url_prefix="/api/assets"
+)
 
 app.register_blueprint(
     dashboard_bp,
@@ -21,6 +28,11 @@ app.register_blueprint(
 app.register_blueprint(
     institutions_bp,
     url_prefix="/api/institutions"
+)
+
+app.register_blueprint(
+    transactions_bp,
+    url_prefix="/api/transactions"
 )
 
 app.config["JWT_SECRET_KEY"] = Config.JWT_SECRET

@@ -74,3 +74,86 @@ export async function deleteInstitution(token, id) {
     token,
   );
 }
+
+export async function getAssets(token, search = '', type = '') {
+  const params = new URLSearchParams();
+
+  if (search) params.set('search', search);
+  if (type) params.set('type', type);
+
+  const query = params.toString();
+
+  return apiRequest(`/api/assets${query ? `?${query}` : ''}`, {}, token);
+}
+
+export async function createAsset(token, asset) {
+  return apiRequest(
+    '/api/assets',
+    {
+      method: 'POST',
+      body: JSON.stringify(asset),
+    },
+    token,
+  );
+}
+
+export async function updateAsset(token, id, asset) {
+  return apiRequest(
+    `/api/assets/${id}`,
+    {
+      method: 'PUT',
+      body: JSON.stringify(asset),
+    },
+    token,
+  );
+}
+
+export async function deleteAsset(token, id) {
+  return apiRequest(
+    `/api/assets/${id}`,
+    {
+      method: 'DELETE',
+    },
+    token,
+  );
+}
+
+export async function getTransactions(token, filters = {}) {
+  const params = new URLSearchParams();
+
+  Object.entries(filters).forEach(([key, value]) => {
+    if (value !== undefined && value !== null && value !== '') {
+      params.set(key, value);
+    }
+  });
+
+  const query = params.toString();
+
+  return apiRequest(`/api/transactions${query ? `?${query}` : ''}`, {}, token);
+}
+
+export async function createTransaction(token, transaction) {
+  return apiRequest(
+    '/api/transactions',
+    {
+      method: 'POST',
+      body: JSON.stringify(transaction),
+    },
+    token,
+  );
+}
+
+export async function voidTransaction(token, id, reason) {
+  return apiRequest(
+    `/api/transactions/${id}/void`,
+    {
+      method: 'POST',
+      body: JSON.stringify({ reason }),
+    },
+    token,
+  );
+}
+
+export async function getPositions(token) {
+  return apiRequest('/api/transactions/positions', {}, token);
+}
