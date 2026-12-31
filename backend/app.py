@@ -12,6 +12,7 @@ from institutions import institutions_bp
 from assets import assets_bp
 
 from transactions import transactions_bp
+from income import income_bp
 
 app = Flask(__name__)
 
@@ -33,6 +34,11 @@ app.register_blueprint(
 app.register_blueprint(
     transactions_bp,
     url_prefix="/api/transactions"
+)
+
+app.register_blueprint(
+    income_bp,
+    url_prefix="/api/income"
 )
 
 app.config["JWT_SECRET_KEY"] = Config.JWT_SECRET

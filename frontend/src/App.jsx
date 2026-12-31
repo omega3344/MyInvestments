@@ -2,6 +2,7 @@ import Transactions from './pages/Transactions';
 import Institutions from './pages/Institutions';
 import Assets from './pages/Assets';
 import Portfolio from './pages/Portfolio';
+import Income from './pages/Income';
 import { useEffect, useState } from 'react';
 import {
   LayoutDashboard,
@@ -448,6 +449,8 @@ export default function App() {
             <Assets token={token} />
           ) : active === 'Operações' ? (
             <Transactions token={token} />
+          ) : active === 'Rendimentos' ? (
+            <Income token={token} />
           ) : (
             <div className="bg-[#111a2b] border border-slate-800 rounded-xl p-8">
               <h2 className="text-xl font-bold">{active}</h2>

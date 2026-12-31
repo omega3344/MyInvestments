@@ -157,3 +157,85 @@ export async function voidTransaction(token, id, reason) {
 export async function getPositions(token) {
   return apiRequest('/api/transactions/positions', {}, token);
 }
+
+export async function getIncome(token, filters = {}) {
+  const params = new URLSearchParams();
+
+  Object.entries(filters).forEach(([key, value]) => {
+    if (value !== undefined && value !== null && value !== '') {
+      params.set(key, value);
+    }
+  });
+
+  const query = params.toString();
+
+  return apiRequest(`/api/income${query ? `?${query}` : ''}`, {}, token);
+}
+
+export async function createIncome(token, income) {
+  return apiRequest(
+    '/api/income',
+    {
+      method: 'POST',
+      body: JSON.stringify(income),
+    },
+    token,
+  );
+}
+
+export async function updateIncome(token, id, income) {
+  return apiRequest(
+    `/api/income/${id}`,
+    {
+      method: 'PUT',
+      body: JSON.stringify(income),
+    },
+    token,
+  );
+}
+
+export async function deleteIncome(token, id) {
+  return apiRequest(
+    `/api/income/${id}`,
+    {
+      method: 'DELETE',
+    },
+    token,
+  );
+}
+
+export async function getIncomeSummary(token, filters = {}) {
+  const params = new URLSearchParams();
+
+  Object.entries(filters).forEach(([key, value]) => {
+    if (value !== undefined && value !== null && value !== '') {
+      params.set(key, value);
+    }
+  });
+
+  const query = params.toString();
+
+  return apiRequest(
+    `/api/income/summary${query ? `?${query}` : ''}`,
+    {},
+    token,
+  );
+}
+
+export async function getIncomeAnalytics(token, filters = {}) {
+  const params = new URLSearchParams();
+
+  Object.entries(filters).forEach(([key, value]) => {
+    if (value !== undefined && value !== null && value !== '') {
+      params.set(key, value);
+    }
+  });
+
+  const query = params.toString();
+
+  return apiRequest(
+    `/api/income/analytics${query ? `?${query}` : ''}`,
+    {},
+    token,
+  );
+}
